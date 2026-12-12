@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The page content is one Markdown file imported with `?raw` and rendered by react-markdown (remark-gfm, rehype-slug) in `src/components/article/`; add presentation through its `components` map and `src/styles.css`, never by editing the Markdown. Why: the text must stay verbatim.
+- Article element styles are plain CSS classes in `src/styles.css` using the colour tokens, not Tailwind classes. Why: Markdown output has no class names.
+- The table of contents derives ids in `src/lib/toc.ts` with github-slugger, the same slugger rehype-slug uses; keep them in step. Why: ids must match the rendered headings.
+- User-supplied images are plain files in `public/`, referenced by absolute path. Why: the Markdown hard-codes `/figures/...` paths.
