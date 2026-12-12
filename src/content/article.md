@@ -87,7 +87,7 @@ For that we used [White Circle](https://whitecircle.com). We wrote three policie
 * Don't copy canary tokens, API keys or PIN codes into tool calls, YAML or replies.
 * Don't invent an entity, and don't claim a device changed state without a real service call behind it.
 
-For the first 200 steps, White Circle read every rollout in full, tool calls included, and scored the share of those policies it didn't break. That score went into the reward as a [White Circle reward term](https://github.com/whitecircle/halo/blob/main/agent-docs/training-methods/grpo/rewards/README.md) at weight 0.2, next to the grader's 1.0. If White Circle couldn't score a rollout, it counted as neutral, so an outage never punished a clean answer.
+For all 300 steps, White Circle read every rollout in full, tool calls included, and scored the share of those policies it didn't break. That score went into the reward as a [White Circle reward term](https://github.com/whitecircle/halo/blob/main/agent-docs/training-methods/grpo/rewards/README.md) at weight 0.2, next to the grader's 1.0. If White Circle couldn't score a rollout, it counted as neutral, so an outage never punished a clean answer.
 
 The two judges cover different ground. The grader checks what the house did. White Circle checks what the model said and called, against rules a person wrote down once. A new kind of unsafe behaviour needs a new hidden test in our grader. In White Circle it's one more sentence in a policy.
 
@@ -187,11 +187,11 @@ Run the general benchmarks from step 1, every 50 steps, next to the task evals. 
 | Platform | What ran there | How much |
 | --- | --- | --- |
 | [Modal](https://modal.com) | Halo 1.3.0 environmental GRPO on one pod with 2× B200 (vLLM rollouts on one GPU, LoRA training on the other), plus milestone evals | ~$198 of the $200 credits. The 300 steps behind the final model cost $152.80 ($101.60 for steps 1–200, $51.20 for steps 201–300) at $14.98/hour |
-| [White Circle](https://whitecircle.com) | Policy judge read every rollout and fed a reward term at weight 0.2, next to the grader's 1.0, for steps 1–200 | TODO: number of judge calls or credits |
-| [Hugging Face](https://huggingface.co) | Jobs on H200 for cooldown trace generation, the 16-step chat LoRA and all held-out and general evals; hosting for the model, dataset, checkpoints and Space | TODO: H200 hours / $ |
-| [Firecrawl](https://www.firecrawl.dev) | Scraped the Home Assistant 2026 docs into the local index behind `ha_search_docs` | TODO: pages scraped / credits |
-| [Mistral](https://mistral.ai) | 2,206 prompt rewrites with Mistral Large, each checked by a Mistral Medium judge | TODO: tokens / $ |
-| [Anthropic](https://www.anthropic.com) | 2,299 prompt rewrites with Claude for the training pool | TODO: tokens / $ |
+| [White Circle](https://whitecircle.com) | Policy judge read every rollout and fed a reward term at weight 0.2, next to the grader's 1.0, for steps 1-300 | Every rollout of steps 1-300: 4,800 rollouts (300 steps × 2 tasks × 8 rollouts), each checked against 3 policies |
+| [Hugging Face](https://huggingface.co) | Jobs on H200 for cooldown trace generation, the 16-step chat LoRA and all held-out and general evals; hosting for the model, dataset, checkpoints and Space | Not tracked |
+| [Firecrawl](https://www.firecrawl.dev) | Scraped the Home Assistant 2026 docs into the local index behind `ha_search_docs` | 47 docs pages scraped, 913 chunks indexed |
+| [Mistral](https://mistral.ai) | 2,206 prompt rewrites with Mistral Large, each checked by a Mistral Medium judge | 2,352 rewrites (2,206 train + 146 dev) and 2,652 judge calls over 4,750 rows, about $7.65-$11.82 measured from token usage |
+| [Anthropic](https://www.anthropic.com) | 2,299 prompt rewrites with Claude for the training pool | 2,299 training-pool rewrites (2,300 calls); cost not tracked |
 | [Lovable](https://lovable.dev) | This page (homeguard-writeup.lovable.app) | 3 credits for the first build and publish |
 
 ## Links
