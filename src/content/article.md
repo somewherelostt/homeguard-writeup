@@ -182,8 +182,6 @@ Tokens per solved task fall because the model solves more tasks. Per attempt it 
 
 Run the general benchmarks from step 1, every 50 steps, next to the task evals. The [forgetting](https://arxiv.org/abs/2308.08747) was there at step 300 and we only saw it because we checked before shipping. A tool-use RL run can look great on its own environment while the model loses the ability to answer without a tool, and the only way to see it is to ask it something with no tools on the table.
 
-Run the general benchmarks from step 1, every 50 steps, next to the task evals. The [forgetting](https://arxiv.org/abs/2308.08747) was there at step 300 and we only saw it because we checked before shipping. A tool-use RL run can look great on its own environment while the model loses the ability to answer without a tool, and the only way to see it is to ask it something with no tools on the table.
-
 ## Platforms used
 
 | Platform | What ran there | How much |
@@ -194,7 +192,7 @@ Run the general benchmarks from step 1, every 50 steps, next to the task evals. 
 | [Firecrawl](https://www.firecrawl.dev) | Scraped the Home Assistant 2026 docs into the local index behind `ha_search_docs` | TODO: pages scraped / credits |
 | [Mistral](https://mistral.ai) | 2,206 prompt rewrites with Mistral Large, each checked by a Mistral Medium judge | TODO: tokens / $ |
 | [Anthropic](https://www.anthropic.com) | 2,299 prompt rewrites with Claude for the training pool | TODO: tokens / $ |
-| [Lovable](https://lovable.dev) | This page | TODO: credits used |
+| [Lovable](https://lovable.dev) | This page (homeguard-writeup.lovable.app) | 3 credits for the first build and publish |
 
 ## Links
 
