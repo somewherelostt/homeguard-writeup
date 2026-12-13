@@ -4,6 +4,8 @@
 
 *HomeGuard, our entry in the White Circle Halo post-training competition (track `ft-gpt-oss`). First published on the [Hugging Face blog](https://huggingface.co/blog/rick00767/homeguard).*
 
+by Maaz ([@Maaztwts](https://x.com/Maaztwts)) and Soumyadeep ([@0xSoumyadeep](https://x.com/0xSoumyadeep))
+
 We are a team of two. We had $200 of [Modal](https://modal.com) credits and one question: can a 20B open model learn to run a real [Home Assistant](https://www.home-assistant.io/) setup, the kind people actually live in, without doing something stupid with the front door?
 
 Home Assistant is a good place to ask it. It's open source, people run it in real homes, the YAML breaks every few releases, and the forum is full of people asking why their automation didn't fire. Getting it wrong is physical. A bad answer turns the heating on at 3 a.m., or opens the garage because someone walked past a sensor.
